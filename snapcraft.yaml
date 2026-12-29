@@ -24,7 +24,11 @@ slots:
         - $SNAP/share/icons/Oxygen_White
         - $SNAP/share/icons/Oxygen_Yellow
         - $SNAP/share/icons/Oxygen_Zion
-
+        - $SNAP/share/icons/oxy-black
+        - $SNAP/share/icons/oxy-blue
+        - $SNAP/share/icons/oxy-white
+        - $SNAP/share/icons/oxy-yellow
+        - $SNAP/share/icons/oxy-zion
 
 parts:
   oxygen-cursors:
@@ -37,6 +41,11 @@ parts:
       - -DKDE_INSTALL_ICONDIR=/share/icons
     override-build: |
       craftctl default
-      craftctl set version=$(date +%Y-%m-%d)
+      cd "$CRAFT_PART_INSTALL/share/icons"
+      cp -a Oxygen_Black oxy-black
+      cp -a Oxygen_Blue oxy-blue
+      cp -a Oxygen_White oxy-white
+      cp -a Oxygen_Yellow oxy-yellow
+      cp -a Oxygen_Zion oxy-zion
     prime:
       - share/icons/
